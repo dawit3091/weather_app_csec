@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEATHER SITE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+    <h1>Weather Finder</h1>
+    <p class="subtitle">Type a city to see its weather right now.</p>
+
+    <form id="search-form">
+      <input
+        id="city-input"
+        type="text"
+        placeholder="e.g. Addis Ababa"
+        aria-label="City name"
+        autocomplete="off"
+        required
+      />
+      <button id="search-btn" type="submit">Search</button>
+    </form>
+
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <section id="result" hidden>
+      <p class="place" id="place"></p>
+      <p class="region" id="region"></p>
+      <p class="temp" id="temp"></p>
+      <p class="condition" id="condition"></p>
+      <dl>
+        <div><dt>Wind speed</dt><dd id="wind"></dd></div>
+        <div><dt>Coordinates</dt><dd id="coords"></dd></div>
+      </dl>
+      <p class="updated" id="updated"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
