@@ -52,3 +52,41 @@ async function getWeather(city) {
 
 
  }
+
+
+ function showWeather(place, weatherData) {
+  const temperature = weatherData.current.temperature_2m;
+  const wind = weatherData.current.wind_speed_10m;
+  const tempUnit = weatherData.current_units.temperature_2m;
+  const windUnit = weatherData.current_units.wind_speed_10m;
+
+  document.getElementById("place").textContent = place.name;
+  document.getElementById("region").textContent = place.country;
+  document.getElementById("temp").textContent = Math.round(temperature) + tempUnit;
+  document.getElementById("condition").textContent = getTempLabel(temperature);
+  document.getElementById("wind").textContent = wind + " " + windUnit;
+  document.getElementById("coords").textContent =
+    place.latitude.toFixed(2) + ", " + place.longitude.toFixed(2);
+  document.getElementById("updated").textContent =
+    "Last updated: " + weatherData.current.time.replace("T", " ");
+
+  statusText.textContent = "";
+  resultBox.hidden = false;
+  searchBtn.disabled = false;
+}
+
+// Show an error message
+function showError(message) {
+  statusText.textContent = message;
+  statusText.className = "error";
+  searchBtn.disabled = false;
+}
+
+// Small label based on the temperature
+function getTempLabel(temp) {
+  if (temp < 5) return "Freezing";
+  if (temp < 15) return "Cold";
+  if (temp < 22) return "Mild";
+  if (temp < 30) return "Warm";
+  return "Hot";
+}
